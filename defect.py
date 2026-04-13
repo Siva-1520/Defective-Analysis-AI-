@@ -19,17 +19,16 @@ with st.expander('About the app:'):
                 - **Suggestions for improvements''')
     
     
-    import os
+import os
     
-    key = os.getenv('G00GLE_API_KEY')
+key= os.getenv('G00GLE_API_KEY')
+genai.configure(api_key=key)
     
-    genai.configure(api_key=key)
-    
-    input_image = st.file_uploader('Upload your file here📄',type=['png','jpeg','jpg'])
-    img = ''
-    if input_image:
-        img= Image.open(input_image).convert('RGB')
-        st.image(img, caption='Upload Successfully')
+input_image = st.file_uploader('Upload your file here📄',type=['png','jpeg','jpg'])
+img = ''
+if input_image:
+    img= Image.open(input_image).convert('RGB')
+    st.image(img, caption='Upload Successfully')
     
     
     
@@ -49,9 +48,9 @@ in bullet points (max 3 points for each questions)
 10.Provide a list of similar defects that have been observed in the past and their outcomes'''
 
 model = genai.GenerativeModel('gemini-2.5-flash-lite')
-def generate_result(prompt,image):
+def generate_result(prompt,img):
     
-    result = model.generate_content([prompt, image])
+    result = model.generate_content(f'''Compare the image {img} and prompt {prompt} and provide the results''')
     return result.text
 
 submit = st.button('Analyze the image💡')
